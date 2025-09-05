@@ -1,0 +1,89 @@
+name: rag_assignment
+
+services:
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: rabbitmq
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    restart: unless-stopped
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+
+  postgres:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: rag_assignment
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  chromadb:
+    image: chromadb/chroma:latest
+    container_name: chromadb
+    environment:
+      - CHROMA_SERVER_HOST=0.0.0.0
+      - CHROMA_SERVER_HTTP_PORT=8000
+      - CHROMA_SERVER_CORS_ALLOW_ORIGINS=["*"]
+      - CHROMA_DEFAULT_TENANT=default_tenant
+      - CHROMA_DEFAULT_DATABASE=default_database
+    volumes:
+      - chromadb_data:/chroma/.chroma
+    restart: unless-stopped
+
+  web-api:
+    build:
+      context: ../..
+      dockerfile: infra/docker/web-api.Dockerfile
+    container_name: web-api
+    ports:
+      - "8080:8080"
+    environment:
+      - NODE_ENV=development
+    env_file:
+      - ../../.env
+    depends_on:
+      - chromadb
+    volumes:
+      - ../../public:/app/public
+    restart: unless-stopped
+
+  agent:
+    build:
+      context: ../..
+      dockerfile: infra/docker/agent.Dockerfile
+    container_name: agent
+    environment:
+      - NODE_ENV=development
+    env_file:
+      - ../../.env
+    depends_on:
+      - chromadb
+    restart: unless-stopped
+
+  data-processor:
+    build:
+      context: ../..
+      dockerfile: infra/docker/data-processor.Dockerfile
+    container_name: data-processor
+    environment:
+      - PYTHONPATH=/app
+      - CHROMA_HOST=chromadb
+      - CHROMA_PORT=8000
+    env_file:
+      - ../../.env
+    depends_on:
+      - chromadb
+    volumes:
+      - ../../public:/app/public
+    restart: unless-stopped
+
+volumes:
+  chromadb_data:
+    driver: local
+  postgres_data:
+    driver: local
+  rabbitmq_data:
+    driver: local

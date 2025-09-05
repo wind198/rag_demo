@@ -1,0 +1,15 @@
+{
+  "moduleFileExtensions": ["js", "json", "ts"],
+  "rootDir": ".",
+  "testEnvironment": "node",
+  "testRegex": ".e2e-spec.ts$",
+  "transform": {
+    "^.+\\.(t|j)s$": "ts-jest"
+  },
+  "moduleNameMapper": {
+    "^@web_api/(.*)$": "<rootDir>/../src/$1",
+    "^generated/(.*)$": "<rootDir>/../../generated/$1",
+    "^share/(.*)$": "<rootDir>/../../share/$1"
+  },
+  "moduleDirectories": ["node_modules", "<rootDir>/../../"]
+}

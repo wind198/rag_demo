@@ -1,0 +1,11 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "declaration": false,
+    "outDir": "../../dist/apps/web_api",
+    
+  
+  },
+  "include": ["src/**/*", "../../share/constants"],
+  "exclude": ["node_modules", "dist", "test", "**/*spec.ts"]
+}

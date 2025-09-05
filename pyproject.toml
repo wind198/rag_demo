@@ -1,0 +1,36 @@
+[tool.poetry]
+name = "rag-assignment"
+version = "0.1.0"
+description = "RAG Assignment"
+authors = ["EthanLe <tuanbk1908@gmail.com>"]
+package-mode = false   # 👈 disables packaging, no README/license required
+
+[tool.poetry.dependencies]
+python = "^3.12"
+aio-pika = "^9.0.0"
+structlog = "^23.0.0"
+pydantic = "^2.0.0"
+
+# Web scraping and HTML parsing
+aiohttp = "^3.8.0"
+beautifulsoup4 = "^4.11.0"
+lxml = "^4.9.0"
+
+# PDF processing
+PyPDF2 = "^3.0.0"
+
+# NLP and text processing
+spacy = "^3.6.0"
+
+# Vector database
+chromadb = "^1.0.20"
+numpy = "<2.0.0"  # ChromaDB compatibility
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^8.0.0"
+black = "^24.0.0"
+ruff = "^0.5.0"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
